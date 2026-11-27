@@ -1,12 +1,54 @@
 #!ipxe
+
 ###
-### netboot.xyz-custom menu
+### netboot.xyz-custom menu BigOuest
 ###
 
-:start
-echo Hello world!
-sleep 10
-goto custom_exit
+:custom
+clear custom_choice
+set pxe_url http://192.168.70.13:8095
+set deb13_url ${pxe_url}/debian/images/13
+
+menu Linux Installers - Current Arch [ ${arch} ]
+item --gap Debian 13
+item 1_debian13                   Debian 13 (VM)
+item 2_cluster-debian13           Cluster Debian 13
+item --gap Other Options
+item shell                        iPXE Shell
+item reboot                       Reboot
+
+choose menu || goto custom_exit
+echo ${cls}
+goto ${menu} ||
+
+# Debian 13
+:1_debian13
+imgfree
+echo Booting Debian 13 installer...
+set base-url http://deb.debian.org/debian/dists/trixie/main/installer-amd64/current/images/netboot/debian-installer/amd64
+set preseed-url ${pxe_url}/debian/preseed.cfg
+kernel ${base-url}/linux
+initrd ${base-url}/initrd.gz
+imgargs linux auto=true url=${preseed-url} hostname=unassigned-hostname domain=unassigned-domain
+boot    
+
+## with firmwares
+:2_cluster-debian13
+imgfree
+echo Booting Cluster Debian 13...
+set base-url http://deb.debian.org/debian/dists/trixie/main/installer-amd64/current/images/netboot/debian-installer/amd64
+set preseed-url ${pxe_url}/cluster/debian13/preseed_sda.cfg
+kernel ${deb13_url}/linux
+initrd ${deb13_url}/initrd.gz
+imgargs linux auto=true url=${preseed-url} hostname=unassigned-hostname domain=unassigned-domain
+boot    
+
+:shell
+shell
+
+:reboot
+reboot
 
 :custom_exit
-exit 0
+chain menu.ipxe
+exit
