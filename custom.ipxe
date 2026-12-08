@@ -39,8 +39,8 @@ imgfree
 echo Booting Cluster Debian 13...
 set base-url http://deb.debian.org/debian/dists/trixie/main/installer-amd64/current/images/netboot/debian-installer/amd64
 set preseed-url ${pxe_url}/cluster/debian13/preseed_sda.cfg
-kernel ${deb13_url}/linux
-initrd ${deb13_url}/initrd.gz
+kernel ${base-url}/linux
+initrd ${base-url}/initrd.gz
 imgargs linux auto=true url=${preseed-url} hostname=unassigned-hostname domain=unassigned-domain
 boot    
 
@@ -50,8 +50,8 @@ imgfree
 echo Booting Cluster Debian 13 EFI...
 set base-url http://deb.debian.org/debian/dists/trixie/main/installer-amd64/current/images/netboot/debian-installer/amd64
 set preseed-url ${pxe_url}/cluster/debian13/efi/preseed_sda.cfg
-kernel ${deb13_url}/linux
-initrd ${deb13_url}/initrd.gz
+kernel ${base-url}/linux
+initrd ${base-url}/initrd.gz
 imgargs linux auto=true url=${preseed-url} hostname=unassigned-hostname domain=unassigned-domain
 boot    
 
